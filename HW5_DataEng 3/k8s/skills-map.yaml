@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: skills-map
+  namespace: skills-lab
+spec:
+  backoffLimit: 2
+  completionMode: Indexed
+  completions: 13
+  parallelism: 3
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: skills
+          image: skills-lab:hw5
+          imagePullPolicy: Never
+          args: ["map", "--prefix", "results/hw5/parallel"]
+          envFrom:
+            - secretRef:
+                name: rustfs-credentials
+          resources:
+            requests:
+              cpu: 250m
+              memory: 64Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi

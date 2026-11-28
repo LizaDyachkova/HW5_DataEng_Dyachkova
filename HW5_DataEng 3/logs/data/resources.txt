@@ -1,0 +1,12 @@
+NAME                        STATUS     COMPLETIONS   DURATION   AGE
+job.batch/memory-oom        Failed     0/1           45s        45s
+job.batch/memory-profile    Complete   1/1           8s         42s
+job.batch/memory-verified   Complete   1/1           7s         33s
+job.batch/skills-map        Complete   13/13         16s        26s
+job.batch/skills-reduce     Complete   1/1           3s         10s
+
+NAME                                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/rustfs-data   Bound    pvc-f6322777-cc2f-4119-a922-bac73843bab7   4Gi        RWO            standard       <unset>                 101s
+
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/rustfs   ClusterIP   10.96.179.177   <none>        9000/TCP   101s

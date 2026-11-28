@@ -1,0 +1,104 @@
+LAST SEEN   TYPE      REASON                  OBJECT                              MESSAGE
+96s         Normal    Provisioning            persistentvolumeclaim/rustfs-data   External provisioner is provisioning volume for claim "skills-lab/rustfs-data"
+96s         Normal    ExternalProvisioning    persistentvolumeclaim/rustfs-data   Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+96s         Normal    WaitForFirstConsumer    persistentvolumeclaim/rustfs-data   waiting for first consumer to be created before binding
+96s         Normal    SuccessfulCreate        replicaset/rustfs-d4d554d56         Created pod: rustfs-d4d554d56-jplr8
+96s         Normal    ScalingReplicaSet       deployment/rustfs                   Scaled up replica set rustfs-d4d554d56 from 0 to 1
+93s         Normal    ProvisioningSucceeded   persistentvolumeclaim/rustfs-data   Successfully provisioned volume pvc-f6322777-cc2f-4119-a922-bac73843bab7
+92s         Normal    Pulling                 pod/rustfs-d4d554d56-jplr8          Pulling image "rustfs/rustfs:1.0.0-alpha.89"
+92s         Normal    Scheduled               pod/rustfs-d4d554d56-jplr8          Successfully assigned skills-lab/rustfs-d4d554d56-jplr8 to skills-lab-control-plane
+61s         Normal    Created                 pod/rustfs-d4d554d56-jplr8          Container created
+61s         Normal    Pulled                  pod/rustfs-d4d554d56-jplr8          Successfully pulled image "rustfs/rustfs:1.0.0-alpha.89" in 31.156s (31.156s including waiting). Image size: 69444552 bytes.
+61s         Normal    Started                 pod/rustfs-d4d554d56-jplr8          Container started
+61s         Warning   Unhealthy               pod/rustfs-d4d554d56-jplr8          Readiness probe failed: dial tcp 10.244.0.6:9000: connect: connection refused
+60s         Normal    Scheduled               pod/s3-client                       Successfully assigned skills-lab/s3-client to skills-lab-control-plane
+59s         Normal    Created                 pod/s3-client                       Container created
+59s         Normal    Started                 pod/s3-client                       Container started
+59s         Normal    Pulled                  pod/s3-client                       Container image "skills-lab:hw5" already present on machine and can be accessed by the pod
+40s         Normal    Scheduled               pod/memory-oom-8vwxx                Successfully assigned skills-lab/memory-oom-8vwxx to skills-lab-control-plane
+40s         Normal    Pulled                  pod/memory-oom-8vwxx                Container image "skills-lab:hw5" already present on machine and can be accessed by the pod
+40s         Normal    Created                 pod/memory-oom-8vwxx                Container created
+40s         Normal    Started                 pod/memory-oom-8vwxx                Container started
+40s         Normal    SuccessfulCreate        job/memory-oom                      Created pod: memory-oom-8vwxx
+37s         Warning   BackoffLimitExceeded    job/memory-oom                      Job has reached the specified backoff limit
+37s         Normal    Scheduled               pod/memory-profile-2mx89            Successfully assigned skills-lab/memory-profile-2mx89 to skills-lab-control-plane
+37s         Normal    Pulled                  pod/memory-profile-2mx89            Container image "skills-lab:hw5" already present on machine and can be accessed by the pod
+37s         Normal    Created                 pod/memory-profile-2mx89            Container created
+37s         Normal    SuccessfulCreate        job/memory-profile                  Created pod: memory-profile-2mx89
+36s         Normal    Started                 pod/memory-profile-2mx89            Container started
+29s         Normal    Completed               job/memory-profile                  Job completed
+28s         Normal    SuccessfulCreate        job/memory-verified                 Created pod: memory-verified-wjxwf
+28s         Normal    Started                 pod/memory-verified-wjxwf           Container started
+28s         Normal    Created                 pod/memory-verified-wjxwf           Container created
+28s         Normal    Pulled                  pod/memory-verified-wjxwf           Container image "skills-lab:hw5" already present on machine and can be accessed by the pod
+28s         Normal    Scheduled               pod/memory-verified-wjxwf           Successfully assigned skills-lab/memory-verified-wjxwf to skills-lab-control-plane
+21s         Normal    SuccessfulCreate        job/skills-map                      Created pod: skills-map-2-pmg44
+21s         Normal    Scheduled               pod/skills-map-2-pmg44              Successfully assigned skills-lab/skills-map-2-pmg44 to skills-lab-control-plane
+21s         Normal    Scheduled               pod/skills-map-0-vghnh              Successfully assigned skills-lab/skills-map-0-vghnh to skills-lab-control-plane
+21s         Normal    SuccessfulCreate        job/skills-map                      Created pod: skills-map-0-vghnh
+21s         Normal    Completed               job/memory-verified                 Job completed
+21s         Normal    Scheduled               pod/skills-map-1-d4vc6              Successfully assigned skills-lab/skills-map-1-d4vc6 to skills-lab-control-plane
+21s         Normal    SuccessfulCreate        job/skills-map                      Created pod: skills-map-1-d4vc6
+20s         Normal    Started                 pod/skills-map-0-vghnh              Container started
+20s         Normal    Created                 pod/skills-map-2-pmg44              Container created
+20s         Normal    Started                 pod/skills-map-2-pmg44              Container started
+20s         Normal    Started                 pod/skills-map-1-d4vc6              Container started
+20s         Normal    Pulled                  pod/skills-map-2-pmg44              Container image "skills-lab:hw5" already present on machine and can be accessed by the pod
+20s         Normal    Created                 pod/skills-map-1-d4vc6              Container created
+20s         Normal    Pulled                  pod/skills-map-1-d4vc6              Container image "skills-lab:hw5" already present on machine and can be accessed by the pod
+20s         Normal    Created                 pod/skills-map-0-vghnh              Container created
+20s         Normal    Pulled                  pod/skills-map-0-vghnh              Container image "skills-lab:hw5" already present on machine and can be accessed by the pod
+18s         Normal    SuccessfulCreate        job/skills-map                      Created pod: skills-map-3-4x2k4
+17s         Normal    Pulled                  pod/skills-map-3-4x2k4              Container image "skills-lab:hw5" already present on machine and can be accessed by the pod
+17s         Normal    Pulled                  pod/skills-map-5-26n72              Container image "skills-lab:hw5" already present on machine and can be accessed by the pod
+17s         Normal    Scheduled               pod/skills-map-5-26n72              Successfully assigned skills-lab/skills-map-5-26n72 to skills-lab-control-plane
+17s         Normal    Started                 pod/skills-map-4-cggq9              Container started
+17s         Normal    Created                 pod/skills-map-4-cggq9              Container created
+17s         Normal    Created                 pod/skills-map-5-26n72              Container created
+17s         Normal    SuccessfulCreate        job/skills-map                      Created pod: skills-map-4-cggq9
+17s         Normal    Started                 pod/skills-map-5-26n72              Container started
+17s         Normal    Scheduled               pod/skills-map-3-4x2k4              Successfully assigned skills-lab/skills-map-3-4x2k4 to skills-lab-control-plane
+17s         Normal    SuccessfulCreate        job/skills-map                      Created pod: skills-map-5-26n72
+17s         Normal    Created                 pod/skills-map-3-4x2k4              Container created
+17s         Normal    Started                 pod/skills-map-3-4x2k4              Container started
+17s         Normal    Scheduled               pod/skills-map-4-cggq9              Successfully assigned skills-lab/skills-map-4-cggq9 to skills-lab-control-plane
+17s         Normal    Pulled                  pod/skills-map-4-cggq9              Container image "skills-lab:hw5" already present on machine and can be accessed by the pod
+14s         Normal    Pulled                  pod/skills-map-7-s9jrs              Container image "skills-lab:hw5" already present on machine and can be accessed by the pod
+14s         Normal    SuccessfulCreate        job/skills-map                      Created pod: skills-map-6-pmzdq
+14s         Normal    SuccessfulCreate        job/skills-map                      Created pod: skills-map-8-4jrss
+14s         Normal    SuccessfulCreate        job/skills-map                      Created pod: skills-map-7-s9jrs
+14s         Normal    Started                 pod/skills-map-8-4jrss              Container started
+14s         Normal    Created                 pod/skills-map-8-4jrss              Container created
+14s         Normal    Scheduled               pod/skills-map-6-pmzdq              Successfully assigned skills-lab/skills-map-6-pmzdq to skills-lab-control-plane
+14s         Normal    Pulled                  pod/skills-map-6-pmzdq              Container image "skills-lab:hw5" already present on machine and can be accessed by the pod
+14s         Normal    Created                 pod/skills-map-6-pmzdq              Container created
+14s         Normal    Started                 pod/skills-map-6-pmzdq              Container started
+14s         Normal    Scheduled               pod/skills-map-7-s9jrs              Successfully assigned skills-lab/skills-map-7-s9jrs to skills-lab-control-plane
+14s         Normal    Pulled                  pod/skills-map-8-4jrss              Container image "skills-lab:hw5" already present on machine and can be accessed by the pod
+14s         Normal    Created                 pod/skills-map-7-s9jrs              Container created
+14s         Normal    Started                 pod/skills-map-7-s9jrs              Container started
+14s         Normal    Scheduled               pod/skills-map-8-4jrss              Successfully assigned skills-lab/skills-map-8-4jrss to skills-lab-control-plane
+11s         Normal    Scheduled               pod/skills-map-10-qr29x             Successfully assigned skills-lab/skills-map-10-qr29x to skills-lab-control-plane
+11s         Normal    Started                 pod/skills-map-9-nww2z              Container started
+11s         Normal    Created                 pod/skills-map-11-drwmp             Container created
+11s         Normal    Scheduled               pod/skills-map-9-nww2z              Successfully assigned skills-lab/skills-map-9-nww2z to skills-lab-control-plane
+11s         Normal    Pulled                  pod/skills-map-9-nww2z              Container image "skills-lab:hw5" already present on machine and can be accessed by the pod
+11s         Normal    Created                 pod/skills-map-9-nww2z              Container created
+11s         Normal    Pulled                  pod/skills-map-10-qr29x             Container image "skills-lab:hw5" already present on machine and can be accessed by the pod
+11s         Normal    Pulled                  pod/skills-map-11-drwmp             Container image "skills-lab:hw5" already present on machine and can be accessed by the pod
+11s         Normal    Scheduled               pod/skills-map-11-drwmp             Successfully assigned skills-lab/skills-map-11-drwmp to skills-lab-control-plane
+11s         Normal    Started                 pod/skills-map-10-qr29x             Container started
+11s         Normal    Started                 pod/skills-map-11-drwmp             Container started
+11s         Normal    Created                 pod/skills-map-10-qr29x             Container created
+8s          Normal    SuccessfulCreate        job/skills-map                      (combined from similar events): Created pod: skills-map-12-mnths
+8s          Normal    Started                 pod/skills-map-12-mnths             Container started
+8s          Normal    Pulled                  pod/skills-map-12-mnths             Container image "skills-lab:hw5" already present on machine and can be accessed by the pod
+8s          Normal    Created                 pod/skills-map-12-mnths             Container created
+8s          Normal    Scheduled               pod/skills-map-12-mnths             Successfully assigned skills-lab/skills-map-12-mnths to skills-lab-control-plane
+5s          Normal    Completed               job/skills-map                      Job completed
+5s          Normal    Scheduled               pod/skills-reduce-mgs26             Successfully assigned skills-lab/skills-reduce-mgs26 to skills-lab-control-plane
+5s          Normal    SuccessfulCreate        job/skills-reduce                   Created pod: skills-reduce-mgs26
+4s          Normal    Pulled                  pod/skills-reduce-mgs26             Container image "skills-lab:hw5" already present on machine and can be accessed by the pod
+4s          Normal    Created                 pod/skills-reduce-mgs26             Container created
+4s          Normal    Started                 pod/skills-reduce-mgs26             Container started
+2s          Normal    Completed               job/skills-reduce                   Job completed

@@ -1,0 +1,12 @@
+{"rows": 229388, "matched": 6076, "distinct_pairs": 33585, "pair_occurrences": 158841, "peak_bytes": 101269504, "sha256": "1914f69fbb79786352ec00f704a1381b9d1b0be06c2b1d604e1924e05183c629"}
+skill_1,skill_2,count
+c#,sql,1265
+.net framework,c#,1200
+c#,git,1131
+c#,postgresql,1091
+asp.net,c#,1043
+c#,ms sql,831
+.net core,c#,708
+c#,javascript,657
+c#,ооп,655
+c#,entity framework,520

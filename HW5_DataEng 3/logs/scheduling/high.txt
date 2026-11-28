@@ -1,0 +1,61 @@
+Name:                 high
+Namespace:            skills-scheduling
+Priority:             1000
+Priority Class Name:  skills-lab-high
+Service Account:      default
+Node:                 skills-lab-control-plane/172.20.0.2
+Start Time:           Fri, 27 Nov 2026 21:50:32 +0300
+Labels:               <none>
+Annotations:          <none>
+Status:               Running
+IP:                   10.244.0.8
+IPs:
+  IP:  10.244.0.8
+Containers:
+  hold:
+    Container ID:  containerd://0c8ec7deea081483b32671b204d4baa937348da6d6694ba3273bd1ca651e7da6
+    Image:         skills-lab:hw5
+    Image ID:      docker.io/library/import-2026-11-27@sha256:1d93008a8942968fdbeba0b0f1e234dd293291b660f2e93c4eebd1e94c565fe5
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      sleep
+      900
+    State:          Running
+      Started:      Fri, 27 Nov 2026 21:50:32 +0300
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      memory:  128Mi
+    Requests:
+      cpu:        5001m
+      memory:     64Mi
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-cjd72 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-cjd72:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              kubernetes.io/hostname=skills-lab-control-plane
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason            Age   From               Message
+  ----     ------            ----  ----               -------
+  Warning  FailedScheduling  0s    default-scheduler  0/1 nodes are available: 1 Insufficient cpu. preemption: found a potential placement for pod on node skills-lab-control-plane, preempting 1 victims
+  Normal   Scheduled         0s    default-scheduler  Successfully assigned skills-scheduling/high to skills-lab-control-plane
+  Normal   Pulled            0s    kubelet            Container image "skills-lab:hw5" already present on machine and can be accessed by the pod
+  Normal   Created           0s    kubelet            Container created
+  Normal   Started           0s    kubelet            Container started

@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: s3-client
+  namespace: skills-lab
+spec:
+  restartPolicy: Never
+  containers:
+    - name: client
+      image: skills-lab:hw5
+      imagePullPolicy: Never
+      command: ["sleep", "86400"]
+      envFrom:
+        - secretRef:
+            name: rustfs-credentials
+      resources:
+        requests:
+          cpu: 50m
+          memory: 64Mi
+        limits:
+          memory: 512Mi

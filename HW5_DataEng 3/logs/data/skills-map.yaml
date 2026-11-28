@@ -1,0 +1,2386 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      batch.kubernetes.io/job-completion-index: "0"
+    creationTimestamp: "2026-11-27T18:51:39Z"
+    generateName: skills-map-0-
+    generation: 1
+    labels:
+      batch.kubernetes.io/controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      batch.kubernetes.io/job-completion-index: "0"
+      batch.kubernetes.io/job-name: skills-map
+      controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      job-name: skills-map
+    name: skills-map-0-vghnh
+    namespace: skills-lab
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: skills-map
+      uid: 0200840a-b878-4c25-be88-31443de97d5a
+    resourceVersion: "934"
+    uid: e851007e-4103-4818-a8ac-fb4c18cbefa2
+  spec:
+    containers:
+    - args:
+      - map
+      - --prefix
+      - results/hw5/parallel
+      env:
+      - name: JOB_COMPLETION_INDEX
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.labels['batch.kubernetes.io/job-completion-index']
+      envFrom:
+      - secretRef:
+          name: rustfs-credentials
+      image: skills-lab:hw5
+      imagePullPolicy: Never
+      name: skills
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-9xdrq
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostname: skills-map-0
+    nodeName: skills-lab-control-plane
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-9xdrq
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 250m
+      memory: 64Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:42Z"
+      message: pod sandbox is not ready
+      observedGeneration: 1
+      reason: PodSandboxNotReady
+      status: "False"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:39Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:41Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:41Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:39Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 250m
+        memory: 64Mi
+      containerID: containerd://648d57ad4fbe68bff57024104994eea14b67dd19c8258439be1facb1406931dd
+      image: docker.io/library/skills-lab:hw5
+      imageID: docker.io/library/import-2026-11-27@sha256:1d93008a8942968fdbeba0b0f1e234dd293291b660f2e93c4eebd1e94c565fe5
+      lastState: {}
+      name: skills
+      ready: false
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://648d57ad4fbe68bff57024104994eea14b67dd19c8258439be1facb1406931dd
+          exitCode: 0
+          finishedAt: "2026-11-27T18:51:41Z"
+          reason: Completed
+          startedAt: "2026-11-27T18:51:40Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 10001
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-9xdrq
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 172.20.0.2
+    hostIPs:
+    - ip: 172.20.0.2
+    observedGeneration: 1
+    phase: Succeeded
+    podIP: 10.244.0.14
+    podIPs:
+    - ip: 10.244.0.14
+    qosClass: Burstable
+    resources:
+      requests:
+        memory: 64Mi
+    startTime: "2026-11-27T18:51:39Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      batch.kubernetes.io/job-completion-index: "1"
+    creationTimestamp: "2026-11-27T18:51:39Z"
+    generateName: skills-map-1-
+    generation: 1
+    labels:
+      batch.kubernetes.io/controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      batch.kubernetes.io/job-completion-index: "1"
+      batch.kubernetes.io/job-name: skills-map
+      controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      job-name: skills-map
+    name: skills-map-1-d4vc6
+    namespace: skills-lab
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: skills-map
+      uid: 0200840a-b878-4c25-be88-31443de97d5a
+    resourceVersion: "933"
+    uid: 4d7e744f-38f8-47c3-843e-275072168dc9
+  spec:
+    containers:
+    - args:
+      - map
+      - --prefix
+      - results/hw5/parallel
+      env:
+      - name: JOB_COMPLETION_INDEX
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.labels['batch.kubernetes.io/job-completion-index']
+      envFrom:
+      - secretRef:
+          name: rustfs-credentials
+      image: skills-lab:hw5
+      imagePullPolicy: Never
+      name: skills
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-885jk
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostname: skills-map-1
+    nodeName: skills-lab-control-plane
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-885jk
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 250m
+      memory: 64Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:42Z"
+      message: pod sandbox is not ready
+      observedGeneration: 1
+      reason: PodSandboxNotReady
+      status: "False"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:39Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:41Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:41Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:39Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 250m
+        memory: 64Mi
+      containerID: containerd://4479b51d5c0d20cbffc5b48ab2b2317e71ad4ca06be00606d2c7061c258cdb45
+      image: docker.io/library/skills-lab:hw5
+      imageID: docker.io/library/import-2026-11-27@sha256:1d93008a8942968fdbeba0b0f1e234dd293291b660f2e93c4eebd1e94c565fe5
+      lastState: {}
+      name: skills
+      ready: false
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://4479b51d5c0d20cbffc5b48ab2b2317e71ad4ca06be00606d2c7061c258cdb45
+          exitCode: 0
+          finishedAt: "2026-11-27T18:51:41Z"
+          reason: Completed
+          startedAt: "2026-11-27T18:51:40Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 10001
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-885jk
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 172.20.0.2
+    hostIPs:
+    - ip: 172.20.0.2
+    observedGeneration: 1
+    phase: Succeeded
+    podIP: 10.244.0.16
+    podIPs:
+    - ip: 10.244.0.16
+    qosClass: Burstable
+    resources:
+      requests:
+        memory: 64Mi
+    startTime: "2026-11-27T18:51:39Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      batch.kubernetes.io/job-completion-index: "10"
+    creationTimestamp: "2026-11-27T18:51:49Z"
+    generateName: skills-map-10-
+    generation: 1
+    labels:
+      batch.kubernetes.io/controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      batch.kubernetes.io/job-completion-index: "10"
+      batch.kubernetes.io/job-name: skills-map
+      controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      job-name: skills-map
+    name: skills-map-10-qr29x
+    namespace: skills-lab
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: skills-map
+      uid: 0200840a-b878-4c25-be88-31443de97d5a
+    resourceVersion: "1048"
+    uid: 6de8d434-b33a-4d20-8f7a-b677e9476ed1
+  spec:
+    containers:
+    - args:
+      - map
+      - --prefix
+      - results/hw5/parallel
+      env:
+      - name: JOB_COMPLETION_INDEX
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.labels['batch.kubernetes.io/job-completion-index']
+      envFrom:
+      - secretRef:
+          name: rustfs-credentials
+      image: skills-lab:hw5
+      imagePullPolicy: Never
+      name: skills
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-ftdgn
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostname: skills-map-10
+    nodeName: skills-lab-control-plane
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-ftdgn
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 250m
+      memory: 64Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:51Z"
+      message: pod sandbox is not ready
+      observedGeneration: 1
+      reason: PodSandboxNotReady
+      status: "False"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:49Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:50Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:50Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 250m
+        memory: 64Mi
+      containerID: containerd://de3b784dfccfabab023660cd800baff43a47b3ac5702f997a7bce80137a78008
+      image: docker.io/library/skills-lab:hw5
+      imageID: docker.io/library/import-2026-11-27@sha256:1d93008a8942968fdbeba0b0f1e234dd293291b660f2e93c4eebd1e94c565fe5
+      lastState: {}
+      name: skills
+      ready: false
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://de3b784dfccfabab023660cd800baff43a47b3ac5702f997a7bce80137a78008
+          exitCode: 0
+          finishedAt: "2026-11-27T18:51:50Z"
+          reason: Completed
+          startedAt: "2026-11-27T18:51:49Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 10001
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-ftdgn
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 172.20.0.2
+    hostIPs:
+    - ip: 172.20.0.2
+    observedGeneration: 1
+    phase: Succeeded
+    podIP: 10.244.0.25
+    podIPs:
+    - ip: 10.244.0.25
+    qosClass: Burstable
+    resources:
+      limits:
+        cpu: "1"
+        memory: 512Mi
+      requests:
+        cpu: 232m
+        memory: 64Mi
+    startTime: "2026-11-27T18:51:49Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      batch.kubernetes.io/job-completion-index: "11"
+    creationTimestamp: "2026-11-27T18:51:49Z"
+    generateName: skills-map-11-
+    generation: 1
+    labels:
+      batch.kubernetes.io/controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      batch.kubernetes.io/job-completion-index: "11"
+      batch.kubernetes.io/job-name: skills-map
+      controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      job-name: skills-map
+    name: skills-map-11-drwmp
+    namespace: skills-lab
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: skills-map
+      uid: 0200840a-b878-4c25-be88-31443de97d5a
+    resourceVersion: "1047"
+    uid: 489d6de5-5a31-4d20-915a-1e1b8ef0f870
+  spec:
+    containers:
+    - args:
+      - map
+      - --prefix
+      - results/hw5/parallel
+      env:
+      - name: JOB_COMPLETION_INDEX
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.labels['batch.kubernetes.io/job-completion-index']
+      envFrom:
+      - secretRef:
+          name: rustfs-credentials
+      image: skills-lab:hw5
+      imagePullPolicy: Never
+      name: skills
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-bdnlf
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostname: skills-map-11
+    nodeName: skills-lab-control-plane
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-bdnlf
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 250m
+      memory: 64Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:51Z"
+      message: pod sandbox is not ready
+      observedGeneration: 1
+      reason: PodSandboxNotReady
+      status: "False"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:49Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:50Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:50Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 250m
+        memory: 64Mi
+      containerID: containerd://66b77ae8530db07118b472815aed548d2ab1078ca4f47e5ea7f88c43e57e7f96
+      image: docker.io/library/skills-lab:hw5
+      imageID: docker.io/library/import-2026-11-27@sha256:1d93008a8942968fdbeba0b0f1e234dd293291b660f2e93c4eebd1e94c565fe5
+      lastState: {}
+      name: skills
+      ready: false
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://66b77ae8530db07118b472815aed548d2ab1078ca4f47e5ea7f88c43e57e7f96
+          exitCode: 0
+          finishedAt: "2026-11-27T18:51:50Z"
+          reason: Completed
+          startedAt: "2026-11-27T18:51:49Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 10001
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-bdnlf
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 172.20.0.2
+    hostIPs:
+    - ip: 172.20.0.2
+    observedGeneration: 1
+    phase: Succeeded
+    podIP: 10.244.0.24
+    podIPs:
+    - ip: 10.244.0.24
+    qosClass: Burstable
+    resources:
+      limits:
+        cpu: "1"
+        memory: 512Mi
+      requests:
+        cpu: 232m
+        memory: 64Mi
+    startTime: "2026-11-27T18:51:49Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      batch.kubernetes.io/job-completion-index: "12"
+    creationTimestamp: "2026-11-27T18:51:52Z"
+    generateName: skills-map-12-
+    generation: 1
+    labels:
+      batch.kubernetes.io/controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      batch.kubernetes.io/job-completion-index: "12"
+      batch.kubernetes.io/job-name: skills-map
+      controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      job-name: skills-map
+    name: skills-map-12-mnths
+    namespace: skills-lab
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: skills-map
+      uid: 0200840a-b878-4c25-be88-31443de97d5a
+    resourceVersion: "1066"
+    uid: baeacdbf-0ae7-43f1-b9b9-6e8d7f87a7bc
+  spec:
+    containers:
+    - args:
+      - map
+      - --prefix
+      - results/hw5/parallel
+      env:
+      - name: JOB_COMPLETION_INDEX
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.labels['batch.kubernetes.io/job-completion-index']
+      envFrom:
+      - secretRef:
+          name: rustfs-credentials
+      image: skills-lab:hw5
+      imagePullPolicy: Never
+      name: skills
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-v7vl9
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostname: skills-map-12
+    nodeName: skills-lab-control-plane
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-v7vl9
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 250m
+      memory: 64Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:54Z"
+      message: pod sandbox is not ready
+      observedGeneration: 1
+      reason: PodSandboxNotReady
+      status: "False"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:52Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:53Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:53Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:52Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 250m
+        memory: 64Mi
+      containerID: containerd://da9e931c515db1e5baa1171001643a08b23d4596b35259baf39166c069f79779
+      image: docker.io/library/skills-lab:hw5
+      imageID: docker.io/library/import-2026-11-27@sha256:1d93008a8942968fdbeba0b0f1e234dd293291b660f2e93c4eebd1e94c565fe5
+      lastState: {}
+      name: skills
+      ready: false
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://da9e931c515db1e5baa1171001643a08b23d4596b35259baf39166c069f79779
+          exitCode: 0
+          finishedAt: "2026-11-27T18:51:53Z"
+          reason: Completed
+          startedAt: "2026-11-27T18:51:52Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 10001
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-v7vl9
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 172.20.0.2
+    hostIPs:
+    - ip: 172.20.0.2
+    observedGeneration: 1
+    phase: Succeeded
+    podIP: 10.244.0.26
+    podIPs:
+    - ip: 10.244.0.26
+    qosClass: Burstable
+    resources:
+      limits:
+        cpu: "1"
+        memory: 512Mi
+      requests:
+        cpu: 232m
+        memory: 64Mi
+    startTime: "2026-11-27T18:51:52Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      batch.kubernetes.io/job-completion-index: "2"
+    creationTimestamp: "2026-11-27T18:51:39Z"
+    generateName: skills-map-2-
+    generation: 1
+    labels:
+      batch.kubernetes.io/controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      batch.kubernetes.io/job-completion-index: "2"
+      batch.kubernetes.io/job-name: skills-map
+      controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      job-name: skills-map
+    name: skills-map-2-pmg44
+    namespace: skills-lab
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: skills-map
+      uid: 0200840a-b878-4c25-be88-31443de97d5a
+    resourceVersion: "932"
+    uid: 342e0739-adfc-4a8f-98cd-09c5f5b533a0
+  spec:
+    containers:
+    - args:
+      - map
+      - --prefix
+      - results/hw5/parallel
+      env:
+      - name: JOB_COMPLETION_INDEX
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.labels['batch.kubernetes.io/job-completion-index']
+      envFrom:
+      - secretRef:
+          name: rustfs-credentials
+      image: skills-lab:hw5
+      imagePullPolicy: Never
+      name: skills
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-d29ws
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostname: skills-map-2
+    nodeName: skills-lab-control-plane
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-d29ws
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 250m
+      memory: 64Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:42Z"
+      message: pod sandbox is not ready
+      observedGeneration: 1
+      reason: PodSandboxNotReady
+      status: "False"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:39Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:41Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:41Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:39Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 250m
+        memory: 64Mi
+      containerID: containerd://cc4446d28e5d8d6b4462671e883bdc9f8bc97d915c2e22afc08898c96db847bb
+      image: docker.io/library/skills-lab:hw5
+      imageID: docker.io/library/import-2026-11-27@sha256:1d93008a8942968fdbeba0b0f1e234dd293291b660f2e93c4eebd1e94c565fe5
+      lastState: {}
+      name: skills
+      ready: false
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://cc4446d28e5d8d6b4462671e883bdc9f8bc97d915c2e22afc08898c96db847bb
+          exitCode: 0
+          finishedAt: "2026-11-27T18:51:41Z"
+          reason: Completed
+          startedAt: "2026-11-27T18:51:40Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 10001
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-d29ws
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 172.20.0.2
+    hostIPs:
+    - ip: 172.20.0.2
+    observedGeneration: 1
+    phase: Succeeded
+    podIP: 10.244.0.15
+    podIPs:
+    - ip: 10.244.0.15
+    qosClass: Burstable
+    resources:
+      requests:
+        memory: 64Mi
+    startTime: "2026-11-27T18:51:39Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      batch.kubernetes.io/job-completion-index: "3"
+    creationTimestamp: "2026-11-27T18:51:42Z"
+    generateName: skills-map-3-
+    generation: 1
+    labels:
+      batch.kubernetes.io/controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      batch.kubernetes.io/job-completion-index: "3"
+      batch.kubernetes.io/job-name: skills-map
+      controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      job-name: skills-map
+    name: skills-map-3-4x2k4
+    namespace: skills-lab
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: skills-map
+      uid: 0200840a-b878-4c25-be88-31443de97d5a
+    resourceVersion: "962"
+    uid: 74b6f506-bc20-42cb-9408-569ac905c585
+  spec:
+    containers:
+    - args:
+      - map
+      - --prefix
+      - results/hw5/parallel
+      env:
+      - name: JOB_COMPLETION_INDEX
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.labels['batch.kubernetes.io/job-completion-index']
+      envFrom:
+      - secretRef:
+          name: rustfs-credentials
+      image: skills-lab:hw5
+      imagePullPolicy: Never
+      name: skills
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-qp9fk
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostname: skills-map-3
+    nodeName: skills-lab-control-plane
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-qp9fk
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 250m
+      memory: 64Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:45Z"
+      message: pod sandbox is not ready
+      observedGeneration: 1
+      reason: PodSandboxNotReady
+      status: "False"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:43Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:44Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:44Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:43Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 250m
+        memory: 64Mi
+      containerID: containerd://94210c457341576aeefa813f6174a62ef03fcbadf1efc9dd132a6437e0010618
+      image: docker.io/library/skills-lab:hw5
+      imageID: docker.io/library/import-2026-11-27@sha256:1d93008a8942968fdbeba0b0f1e234dd293291b660f2e93c4eebd1e94c565fe5
+      lastState: {}
+      name: skills
+      ready: false
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://94210c457341576aeefa813f6174a62ef03fcbadf1efc9dd132a6437e0010618
+          exitCode: 0
+          finishedAt: "2026-11-27T18:51:44Z"
+          reason: Completed
+          startedAt: "2026-11-27T18:51:43Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 10001
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-qp9fk
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 172.20.0.2
+    hostIPs:
+    - ip: 172.20.0.2
+    observedGeneration: 1
+    phase: Succeeded
+    podIP: 10.244.0.17
+    podIPs:
+    - ip: 10.244.0.17
+    qosClass: Burstable
+    resources:
+      limits:
+        cpu: "1"
+        memory: 512Mi
+      requests:
+        cpu: 232m
+        memory: 64Mi
+    startTime: "2026-11-27T18:51:43Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      batch.kubernetes.io/job-completion-index: "4"
+    creationTimestamp: "2026-11-27T18:51:43Z"
+    generateName: skills-map-4-
+    generation: 1
+    labels:
+      batch.kubernetes.io/controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      batch.kubernetes.io/job-completion-index: "4"
+      batch.kubernetes.io/job-name: skills-map
+      controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      job-name: skills-map
+    name: skills-map-4-cggq9
+    namespace: skills-lab
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: skills-map
+      uid: 0200840a-b878-4c25-be88-31443de97d5a
+    resourceVersion: "961"
+    uid: aedff7ff-940e-4c74-8253-8c4db10aa56c
+  spec:
+    containers:
+    - args:
+      - map
+      - --prefix
+      - results/hw5/parallel
+      env:
+      - name: JOB_COMPLETION_INDEX
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.labels['batch.kubernetes.io/job-completion-index']
+      envFrom:
+      - secretRef:
+          name: rustfs-credentials
+      image: skills-lab:hw5
+      imagePullPolicy: Never
+      name: skills
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-nf22h
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostname: skills-map-4
+    nodeName: skills-lab-control-plane
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-nf22h
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 250m
+      memory: 64Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:45Z"
+      message: pod sandbox is not ready
+      observedGeneration: 1
+      reason: PodSandboxNotReady
+      status: "False"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:43Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:44Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:44Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:43Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 250m
+        memory: 64Mi
+      containerID: containerd://ac10cf1c319aed60e23ffc8842f69ddf260385ed6117c7a0904f5e80116fed59
+      image: docker.io/library/skills-lab:hw5
+      imageID: docker.io/library/import-2026-11-27@sha256:1d93008a8942968fdbeba0b0f1e234dd293291b660f2e93c4eebd1e94c565fe5
+      lastState: {}
+      name: skills
+      ready: false
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://ac10cf1c319aed60e23ffc8842f69ddf260385ed6117c7a0904f5e80116fed59
+          exitCode: 0
+          finishedAt: "2026-11-27T18:51:44Z"
+          reason: Completed
+          startedAt: "2026-11-27T18:51:43Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 10001
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-nf22h
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 172.20.0.2
+    hostIPs:
+    - ip: 172.20.0.2
+    observedGeneration: 1
+    phase: Succeeded
+    podIP: 10.244.0.19
+    podIPs:
+    - ip: 10.244.0.19
+    qosClass: Burstable
+    resources:
+      limits:
+        cpu: "1"
+        memory: 512Mi
+      requests:
+        cpu: 232m
+        memory: 64Mi
+    startTime: "2026-11-27T18:51:43Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      batch.kubernetes.io/job-completion-index: "5"
+    creationTimestamp: "2026-11-27T18:51:43Z"
+    generateName: skills-map-5-
+    generation: 1
+    labels:
+      batch.kubernetes.io/controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      batch.kubernetes.io/job-completion-index: "5"
+      batch.kubernetes.io/job-name: skills-map
+      controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      job-name: skills-map
+    name: skills-map-5-26n72
+    namespace: skills-lab
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: skills-map
+      uid: 0200840a-b878-4c25-be88-31443de97d5a
+    resourceVersion: "960"
+    uid: e985524f-83d0-4dc4-812c-d176a77e4ad1
+  spec:
+    containers:
+    - args:
+      - map
+      - --prefix
+      - results/hw5/parallel
+      env:
+      - name: JOB_COMPLETION_INDEX
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.labels['batch.kubernetes.io/job-completion-index']
+      envFrom:
+      - secretRef:
+          name: rustfs-credentials
+      image: skills-lab:hw5
+      imagePullPolicy: Never
+      name: skills
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-j42d6
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostname: skills-map-5
+    nodeName: skills-lab-control-plane
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-j42d6
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 250m
+      memory: 64Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:45Z"
+      message: pod sandbox is not ready
+      observedGeneration: 1
+      reason: PodSandboxNotReady
+      status: "False"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:43Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:44Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:44Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:43Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 250m
+        memory: 64Mi
+      containerID: containerd://87f696e587fb50fbd2c252a86e99cf62aa027f1ae846b981d4710fb178782d75
+      image: docker.io/library/skills-lab:hw5
+      imageID: docker.io/library/import-2026-11-27@sha256:1d93008a8942968fdbeba0b0f1e234dd293291b660f2e93c4eebd1e94c565fe5
+      lastState: {}
+      name: skills
+      ready: false
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://87f696e587fb50fbd2c252a86e99cf62aa027f1ae846b981d4710fb178782d75
+          exitCode: 0
+          finishedAt: "2026-11-27T18:51:44Z"
+          reason: Completed
+          startedAt: "2026-11-27T18:51:43Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 10001
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-j42d6
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 172.20.0.2
+    hostIPs:
+    - ip: 172.20.0.2
+    observedGeneration: 1
+    phase: Succeeded
+    podIP: 10.244.0.18
+    podIPs:
+    - ip: 10.244.0.18
+    qosClass: Burstable
+    resources:
+      limits:
+        cpu: "1"
+        memory: 512Mi
+      requests:
+        cpu: 232m
+        memory: 64Mi
+    startTime: "2026-11-27T18:51:43Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      batch.kubernetes.io/job-completion-index: "6"
+    creationTimestamp: "2026-11-27T18:51:46Z"
+    generateName: skills-map-6-
+    generation: 1
+    labels:
+      batch.kubernetes.io/controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      batch.kubernetes.io/job-completion-index: "6"
+      batch.kubernetes.io/job-name: skills-map
+      controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      job-name: skills-map
+    name: skills-map-6-pmzdq
+    namespace: skills-lab
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: skills-map
+      uid: 0200840a-b878-4c25-be88-31443de97d5a
+    resourceVersion: "1030"
+    uid: fc0bab0e-026e-4fe4-ae9f-60d6833b28da
+  spec:
+    containers:
+    - args:
+      - map
+      - --prefix
+      - results/hw5/parallel
+      env:
+      - name: JOB_COMPLETION_INDEX
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.labels['batch.kubernetes.io/job-completion-index']
+      envFrom:
+      - secretRef:
+          name: rustfs-credentials
+      image: skills-lab:hw5
+      imagePullPolicy: Never
+      name: skills
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-9gw88
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostname: skills-map-6
+    nodeName: skills-lab-control-plane
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-9gw88
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 250m
+      memory: 64Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:48Z"
+      message: pod sandbox is not ready
+      observedGeneration: 1
+      reason: PodSandboxNotReady
+      status: "False"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:46Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:47Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:47Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:46Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 250m
+        memory: 64Mi
+      containerID: containerd://40947efcfafbdb260a23cf51e7ff4953739ade03d876c541282dbb89d6eabe72
+      image: docker.io/library/skills-lab:hw5
+      imageID: docker.io/library/import-2026-11-27@sha256:1d93008a8942968fdbeba0b0f1e234dd293291b660f2e93c4eebd1e94c565fe5
+      lastState: {}
+      name: skills
+      ready: false
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://40947efcfafbdb260a23cf51e7ff4953739ade03d876c541282dbb89d6eabe72
+          exitCode: 0
+          finishedAt: "2026-11-27T18:51:47Z"
+          reason: Completed
+          startedAt: "2026-11-27T18:51:46Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 10001
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-9gw88
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 172.20.0.2
+    hostIPs:
+    - ip: 172.20.0.2
+    observedGeneration: 1
+    phase: Succeeded
+    podIP: 10.244.0.20
+    podIPs:
+    - ip: 10.244.0.20
+    qosClass: Burstable
+    resources:
+      requests:
+        memory: 64Mi
+    startTime: "2026-11-27T18:51:46Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      batch.kubernetes.io/job-completion-index: "7"
+    creationTimestamp: "2026-11-27T18:51:46Z"
+    generateName: skills-map-7-
+    generation: 1
+    labels:
+      batch.kubernetes.io/controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      batch.kubernetes.io/job-completion-index: "7"
+      batch.kubernetes.io/job-name: skills-map
+      controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      job-name: skills-map
+    name: skills-map-7-s9jrs
+    namespace: skills-lab
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: skills-map
+      uid: 0200840a-b878-4c25-be88-31443de97d5a
+    resourceVersion: "1029"
+    uid: 4206a32d-094a-45c1-ad9b-a4c9ecfdc49f
+  spec:
+    containers:
+    - args:
+      - map
+      - --prefix
+      - results/hw5/parallel
+      env:
+      - name: JOB_COMPLETION_INDEX
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.labels['batch.kubernetes.io/job-completion-index']
+      envFrom:
+      - secretRef:
+          name: rustfs-credentials
+      image: skills-lab:hw5
+      imagePullPolicy: Never
+      name: skills
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-j8jp6
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostname: skills-map-7
+    nodeName: skills-lab-control-plane
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-j8jp6
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 250m
+      memory: 64Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:48Z"
+      message: pod sandbox is not ready
+      observedGeneration: 1
+      reason: PodSandboxNotReady
+      status: "False"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:46Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:47Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:47Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:46Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 250m
+        memory: 64Mi
+      containerID: containerd://c031dc6d12c675ec124e93e7703a6c9006ec11b1a8b519e5fa3cc6f6f876d615
+      image: docker.io/library/skills-lab:hw5
+      imageID: docker.io/library/import-2026-11-27@sha256:1d93008a8942968fdbeba0b0f1e234dd293291b660f2e93c4eebd1e94c565fe5
+      lastState: {}
+      name: skills
+      ready: false
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://c031dc6d12c675ec124e93e7703a6c9006ec11b1a8b519e5fa3cc6f6f876d615
+          exitCode: 0
+          finishedAt: "2026-11-27T18:51:47Z"
+          reason: Completed
+          startedAt: "2026-11-27T18:51:46Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 10001
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-j8jp6
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 172.20.0.2
+    hostIPs:
+    - ip: 172.20.0.2
+    observedGeneration: 1
+    phase: Succeeded
+    podIP: 10.244.0.22
+    podIPs:
+    - ip: 10.244.0.22
+    qosClass: Burstable
+    resources:
+      requests:
+        memory: 64Mi
+    startTime: "2026-11-27T18:51:46Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      batch.kubernetes.io/job-completion-index: "8"
+    creationTimestamp: "2026-11-27T18:51:46Z"
+    generateName: skills-map-8-
+    generation: 1
+    labels:
+      batch.kubernetes.io/controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      batch.kubernetes.io/job-completion-index: "8"
+      batch.kubernetes.io/job-name: skills-map
+      controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      job-name: skills-map
+    name: skills-map-8-4jrss
+    namespace: skills-lab
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: skills-map
+      uid: 0200840a-b878-4c25-be88-31443de97d5a
+    resourceVersion: "1031"
+    uid: c3afed48-f8ee-4df1-9262-d207000e2312
+  spec:
+    containers:
+    - args:
+      - map
+      - --prefix
+      - results/hw5/parallel
+      env:
+      - name: JOB_COMPLETION_INDEX
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.labels['batch.kubernetes.io/job-completion-index']
+      envFrom:
+      - secretRef:
+          name: rustfs-credentials
+      image: skills-lab:hw5
+      imagePullPolicy: Never
+      name: skills
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-zffvz
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostname: skills-map-8
+    nodeName: skills-lab-control-plane
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-zffvz
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 250m
+      memory: 64Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:48Z"
+      message: pod sandbox is not ready
+      observedGeneration: 1
+      reason: PodSandboxNotReady
+      status: "False"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:46Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:47Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:47Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:46Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 250m
+        memory: 64Mi
+      containerID: containerd://a084bbf61b16e4a8e69bffdf180ed4fdfaf1c25828ad17f3ffe3612f75f6e81c
+      image: docker.io/library/skills-lab:hw5
+      imageID: docker.io/library/import-2026-11-27@sha256:1d93008a8942968fdbeba0b0f1e234dd293291b660f2e93c4eebd1e94c565fe5
+      lastState: {}
+      name: skills
+      ready: false
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://a084bbf61b16e4a8e69bffdf180ed4fdfaf1c25828ad17f3ffe3612f75f6e81c
+          exitCode: 0
+          finishedAt: "2026-11-27T18:51:47Z"
+          reason: Completed
+          startedAt: "2026-11-27T18:51:46Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 10001
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-zffvz
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 172.20.0.2
+    hostIPs:
+    - ip: 172.20.0.2
+    observedGeneration: 1
+    phase: Succeeded
+    podIP: 10.244.0.21
+    podIPs:
+    - ip: 10.244.0.21
+    qosClass: Burstable
+    resources:
+      requests:
+        memory: 64Mi
+    startTime: "2026-11-27T18:51:46Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      batch.kubernetes.io/job-completion-index: "9"
+    creationTimestamp: "2026-11-27T18:51:49Z"
+    generateName: skills-map-9-
+    generation: 1
+    labels:
+      batch.kubernetes.io/controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      batch.kubernetes.io/job-completion-index: "9"
+      batch.kubernetes.io/job-name: skills-map
+      controller-uid: 0200840a-b878-4c25-be88-31443de97d5a
+      job-name: skills-map
+    name: skills-map-9-nww2z
+    namespace: skills-lab
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: skills-map
+      uid: 0200840a-b878-4c25-be88-31443de97d5a
+    resourceVersion: "1046"
+    uid: 6b81697d-e9b3-4a1f-8020-6a42ce175ab4
+  spec:
+    containers:
+    - args:
+      - map
+      - --prefix
+      - results/hw5/parallel
+      env:
+      - name: JOB_COMPLETION_INDEX
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.labels['batch.kubernetes.io/job-completion-index']
+      envFrom:
+      - secretRef:
+          name: rustfs-credentials
+      image: skills-lab:hw5
+      imagePullPolicy: Never
+      name: skills
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-5zh9g
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostname: skills-map-9
+    nodeName: skills-lab-control-plane
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-5zh9g
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 250m
+      memory: 64Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:51Z"
+      message: pod sandbox is not ready
+      observedGeneration: 1
+      reason: PodSandboxNotReady
+      status: "False"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:49Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:50Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:50Z"
+      observedGeneration: 1
+      reason: PodCompleted
+      status: "False"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:49Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 250m
+        memory: 64Mi
+      containerID: containerd://1dd9efd392b9902f9af52f5451bb8a7e682d023725be82c4bea08a7f0b0bdcba
+      image: docker.io/library/skills-lab:hw5
+      imageID: docker.io/library/import-2026-11-27@sha256:1d93008a8942968fdbeba0b0f1e234dd293291b660f2e93c4eebd1e94c565fe5
+      lastState: {}
+      name: skills
+      ready: false
+      resources:
+        limits:
+          cpu: "1"
+          memory: 512Mi
+        requests:
+          cpu: 250m
+          memory: 64Mi
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://1dd9efd392b9902f9af52f5451bb8a7e682d023725be82c4bea08a7f0b0bdcba
+          exitCode: 0
+          finishedAt: "2026-11-27T18:51:50Z"
+          reason: Completed
+          startedAt: "2026-11-27T18:51:49Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 10001
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-5zh9g
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 172.20.0.2
+    hostIPs:
+    - ip: 172.20.0.2
+    observedGeneration: 1
+    phase: Succeeded
+    podIP: 10.244.0.23
+    podIPs:
+    - ip: 10.244.0.23
+    qosClass: Burstable
+    resources:
+      limits:
+        cpu: "1"
+        memory: 512Mi
+      requests:
+        cpu: 232m
+        memory: 64Mi
+    startTime: "2026-11-27T18:51:49Z"
+kind: List
+metadata:
+  resourceVersion: ""

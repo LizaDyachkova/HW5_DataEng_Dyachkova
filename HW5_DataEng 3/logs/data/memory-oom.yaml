@@ -1,0 +1,179 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-11-27T18:51:20Z"
+    generateName: memory-oom-
+    generation: 1
+    labels:
+      batch.kubernetes.io/controller-uid: 864811d9-4e22-4303-81a0-8c099165222c
+      batch.kubernetes.io/job-name: memory-oom
+      controller-uid: 864811d9-4e22-4303-81a0-8c099165222c
+      job-name: memory-oom
+    name: memory-oom-8vwxx
+    namespace: skills-lab
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: memory-oom
+      uid: 864811d9-4e22-4303-81a0-8c099165222c
+    resourceVersion: "782"
+    uid: 005c1c9c-51d5-43f2-8a53-f977809c3ab6
+  spec:
+    containers:
+    - args:
+      - all
+      - --prefix
+      - results/hw5/memory-oom
+      envFrom:
+      - secretRef:
+          name: rustfs-credentials
+      image: skills-lab:hw5
+      imagePullPolicy: Never
+      name: skills
+      resources:
+        limits:
+          cpu: "1"
+          memory: 24Mi
+        requests:
+          cpu: 250m
+          memory: 24Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-zwz76
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: skills-lab-control-plane
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: kube-api-access-zwz76
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    allocatedResources:
+      cpu: 250m
+      memory: 24Mi
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:22Z"
+      message: pod sandbox is not ready
+      observedGeneration: 1
+      reason: PodSandboxNotReady
+      status: "False"
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:20Z"
+      observedGeneration: 1
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:21Z"
+      observedGeneration: 1
+      reason: PodFailed
+      status: "False"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:21Z"
+      observedGeneration: 1
+      reason: PodFailed
+      status: "False"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-11-27T18:51:20Z"
+      observedGeneration: 1
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 250m
+        memory: 24Mi
+      containerID: containerd://c14cf0c1267c5501a56f293e33fd6b8200ed65721eb1c95f61d63a253ff2bc94
+      image: docker.io/library/skills-lab:hw5
+      imageID: docker.io/library/import-2026-11-27@sha256:1d93008a8942968fdbeba0b0f1e234dd293291b660f2e93c4eebd1e94c565fe5
+      lastState: {}
+      name: skills
+      ready: false
+      resources:
+        limits:
+          cpu: "1"
+          memory: 24Mi
+        requests:
+          cpu: 250m
+          memory: 24Mi
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://c14cf0c1267c5501a56f293e33fd6b8200ed65721eb1c95f61d63a253ff2bc94
+          exitCode: 137
+          finishedAt: "2026-11-27T18:51:21Z"
+          reason: OOMKilled
+          startedAt: "2026-11-27T18:51:20Z"
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          uid: 10001
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-zwz76
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 172.20.0.2
+    hostIPs:
+    - ip: 172.20.0.2
+    observedGeneration: 1
+    phase: Failed
+    podIP: 10.244.0.11
+    podIPs:
+    - ip: 10.244.0.11
+    qosClass: Burstable
+    resources:
+      limits:
+        cpu: "1"
+        memory: 24Mi
+      requests:
+        cpu: 232m
+        memory: 24Mi
+    startTime: "2026-11-27T18:51:20Z"
+kind: List
+metadata:
+  resourceVersion: ""

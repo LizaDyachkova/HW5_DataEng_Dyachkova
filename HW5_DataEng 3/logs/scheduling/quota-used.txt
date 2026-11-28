@@ -1,0 +1,7 @@
+Name:            compute
+Namespace:       skills-quota
+Resource         Used   Hard
+--------         ----   ----
+limits.memory    128Mi  512Mi
+requests.cpu     300m   500m
+requests.memory  64Mi   256Mi

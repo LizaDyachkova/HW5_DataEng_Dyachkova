@@ -1,0 +1,13 @@
+LAST SEEN   TYPE      REASON             OBJECT        MESSAGE
+1s          Normal    Scheduled          pod/low       Successfully assigned skills-scheduling/low to skills-lab-control-plane
+1s          Normal    Pulled             pod/low       Container image "skills-lab:hw5" already present on machine and can be accessed by the pod
+1s          Normal    Created            pod/low       Container created
+1s          Normal    Started            pod/low       Container started
+1s          Warning   FailedScheduling   pod/waiting   0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 Insufficient cpu.
+0s          Warning   FailedScheduling   pod/high      0/1 nodes are available: 1 Insufficient cpu. preemption: found a potential placement for pod on node skills-lab-control-plane, preempting 1 victims
+0s          Normal    Scheduled          pod/high      Successfully assigned skills-scheduling/high to skills-lab-control-plane
+0s          Normal    Pulled             pod/high      Container image "skills-lab:hw5" already present on machine and can be accessed by the pod
+0s          Normal    Created            pod/high      Container created
+0s          Normal    Started            pod/high      Container started
+0s          Normal    Preempted          pod/low       Preempted by pod caa799f2-b77d-4b96-8d91-f4c5cbdaecf7 on node skills-lab-control-plane
+0s          Normal    Killing            pod/low       Stopping container hold

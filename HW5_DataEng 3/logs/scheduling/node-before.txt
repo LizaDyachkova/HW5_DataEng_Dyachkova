@@ -1,0 +1,91 @@
+Name:               skills-lab-control-plane
+Roles:              control-plane
+Labels:             beta.kubernetes.io/arch=arm64
+                    beta.kubernetes.io/os=linux
+                    kubernetes.io/arch=arm64
+                    kubernetes.io/hostname=skills-lab-control-plane
+                    kubernetes.io/os=linux
+                    node-role.kubernetes.io/control-plane=
+Annotations:        node.alpha.kubernetes.io/ttl: 0
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Fri, 27 Nov 2026 21:49:43 +0300
+Taints:             <none>
+Unschedulable:      false
+Lease:
+  HolderIdentity:  skills-lab-control-plane
+  AcquireTime:     <unset>
+  RenewTime:       Fri, 27 Nov 2026 21:50:26 +0300
+Conditions:
+  Type             Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----             ------  -----------------                 ------------------                ------                       -------
+  MemoryPressure   False   Fri, 27 Nov 2026 21:50:04 +0300   Fri, 27 Nov 2026 21:49:42 +0300   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure     False   Fri, 27 Nov 2026 21:50:04 +0300   Fri, 27 Nov 2026 21:49:42 +0300   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure      False   Fri, 27 Nov 2026 21:50:04 +0300   Fri, 27 Nov 2026 21:49:42 +0300   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready            True    Fri, 27 Nov 2026 21:50:04 +0300   Fri, 27 Nov 2026 21:50:04 +0300   KubeletReady                 kubelet is posting ready status
+Addresses:
+  InternalIP:  172.20.0.2
+  Hostname:    skills-lab-control-plane
+Capacity:
+  cpu:                10
+  ephemeral-storage:  485473984512
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  hugepages-32Mi:     0
+  hugepages-64Ki:     0
+  memory:             8024852Ki
+  pods:               110
+Allocatable:
+  cpu:                10
+  ephemeral-storage:  485473984512
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  hugepages-32Mi:     0
+  hugepages-64Ki:     0
+  memory:             8024852Ki
+  pods:               110
+System Info:
+  Machine ID:                 1805a035952b419a8bbe3d33813ec402
+  System UUID:                1805a035952b419a8bbe3d33813ec402
+  Boot ID:                    bfd6c158-4ccd-473b-b4ca-ada34352b7ec
+  Kernel Version:             6.12.54-linuxkit
+  OS Image:                   Debian GNU/Linux 13 (trixie)
+  Operating System:           linux
+  Architecture:               arm64
+  Container Runtime Version:  containerd://2.3.4
+  Kubelet Version:            v1.37.0
+  Kube-Proxy Version:         
+PodCIDR:                      10.244.0.0/24
+PodCIDRs:                     10.244.0.0/24
+ProviderID:                   kind://docker/skills-lab/skills-lab-control-plane
+Non-terminated Pods:          (10 in total)
+  Namespace                   Name                                                CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----                                                ------------  ----------  ---------------  -------------  ---
+  kube-system                 coredns-559f6c778d-n8j7p                            100m (1%)     0 (0%)      70Mi (0%)        170Mi (2%)     38s
+  kube-system                 coredns-559f6c778d-wrttc                            100m (1%)     0 (0%)      70Mi (0%)        170Mi (2%)     38s
+  kube-system                 etcd-skills-lab-control-plane                       100m (1%)     0 (0%)      100Mi (1%)       0 (0%)         46s
+  kube-system                 kindnet-2nq7q                                       100m (1%)     0 (0%)      50Mi (0%)        0 (0%)         38s
+  kube-system                 kube-apiserver-skills-lab-control-plane             250m (2%)     0 (0%)      0 (0%)           0 (0%)         47s
+  kube-system                 kube-controller-manager-skills-lab-control-plane    200m (2%)     0 (0%)      0 (0%)           0 (0%)         46s
+  kube-system                 kube-proxy-4l6tj                                    0 (0%)        0 (0%)      0 (0%)           0 (0%)         38s
+  kube-system                 kube-scheduler-skills-lab-control-plane             100m (1%)     0 (0%)      0 (0%)           0 (0%)         47s
+  local-path-storage          local-path-provisioner-75f7fc7dc5-c4f4t             0 (0%)        0 (0%)      0 (0%)           0 (0%)         38s
+  skills-lab                  rustfs-d4d554d56-jplr8                              100m (1%)     0 (0%)      128Mi (1%)       0 (0%)         7s
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests     Limits
+  --------           --------     ------
+  cpu                1050m (10%)  0 (0%)
+  memory             418Mi (5%)   340Mi (4%)
+  ephemeral-storage  0 (0%)       0 (0%)
+  hugepages-1Gi      0 (0%)       0 (0%)
+  hugepages-2Mi      0 (0%)       0 (0%)
+  hugepages-32Mi     0 (0%)       0 (0%)
+  hugepages-64Ki     0 (0%)       0 (0%)
+Events:
+  Type    Reason                   Age   From             Message
+  ----    ------                   ----  ----             -------
+  Normal  NodeHasSufficientMemory  46s   kubelet          Node skills-lab-control-plane status is now: NodeHasSufficientMemory
+  Normal  NodeHasNoDiskPressure    46s   kubelet          Node skills-lab-control-plane status is now: NodeHasNoDiskPressure
+  Normal  NodeHasSufficientPID     46s   kubelet          Node skills-lab-control-plane status is now: NodeHasSufficientPID
+  Normal  RegisteredNode           39s   node-controller  Node skills-lab-control-plane event: Registered Node skills-lab-control-plane in Controller
+  Normal  NodeReady                27s   kubelet          Node skills-lab-control-plane status is now: NodeReady
